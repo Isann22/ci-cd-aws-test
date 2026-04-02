@@ -1,0 +1,26 @@
+name: CI/CD CRUD Kesehatan 
+ 
+on: 
+  push: 
+    branches: 
+      - master
+ 
+jobs: 
+  deploy: 
+    runs-on: ubuntu-latest 
+    steps:
+      - name: Checkout Code 
+        uses: actions/checkout@v2
+      
+      - name: Setup SSH 
+        uses: webfactory/ssh-agent@v0.5.3 
+        with: 
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+      
+      - name: Deploy ke EC2 
+        run: | 
+          ssh -o StrictHostKeyChecking=no ubuntu@3.106.237.36 << 'EOF' 
+          cd /var/www/ci-cd-aws-test
+          git pull origin master 
+          sudo systemctl restart nginx 
+          EOF
