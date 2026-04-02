@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Data Pasien</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-success mb-4 p-3 shadow-sm">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-activity me-2"></i> Sebelum (CI/CD)
+            </span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white border-bottom">
+                        <h5 class="mb-0 fw-bold" id="formTitle">Tambah Pasien</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="patientForm">
+                            <input type="hidden" id="patientId">
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small mb-1">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small mb-1">Umur (Tahun)</label>
+                                <input type="number" class="form-control" id="age" required min="0">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-secondary small mb-1">Tanggal Masuk</label>
+                                <input type="date" class="form-control" id="admissionDate" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-secondary small mb-1">Keluhan</label>
+                                <textarea class="form-control" id="condition" rows="3" required></textarea>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-success flex-grow-1" id="saveBtn">Simpan</button>
+                                <button type="button" class="btn btn-outline-secondary d-none"
+                                    id="cancelBtn">Batal</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-4">Nama</th>
+                                        <th>Umur</th>
+                                        <th>Tanggal Masuk</th>
+                                        <th>Keluhan</th>
+                                        <th class="text-end pe-4">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientList">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
